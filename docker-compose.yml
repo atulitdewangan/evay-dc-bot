@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  evay:
+    build: .
+    container_name: evay
+    restart: unless-stopped
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GUILD_IDS=${GUILD_IDS}
+      - BOT_PREFIX=${BOT_PREFIX:-!}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENABLE_MESSAGE_CONTENT_INTENT=${ENABLE_MESSAGE_CONTENT_INTENT:-false}
+      - ENABLE_MEMBER_INTENT=${ENABLE_MEMBER_INTENT:-false}
+    volumes:
+      - ./data:/app/data
+    command: ["python", "src/main.py"]
